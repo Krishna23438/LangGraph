@@ -24,6 +24,7 @@ def get_stock_price(symbol: str) -> dict:
     """
     Fetch intraday stock data for a given symbol.
     Examples: AAPL, TSLA, IBM.
+    using Alpha Vantage with API key in the URL.
     """
 
     url = "https://www.alphavantage.co/query"
@@ -44,4 +45,7 @@ def get_stock_price(symbol: str) -> dict:
     except requests.RequestException as e:
         return {"error": str(e)}
 
-  
+
+@tool
+def purchase_stock(symbol:str, quantity:int) -> dict:
+    ""
