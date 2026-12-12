@@ -48,4 +48,12 @@ def get_stock_price(symbol: str) -> dict:
 
 @tool
 def purchase_stock(symbol:str, quantity:int) -> dict:
-    ""
+    """
+    Simulate purchasing a given quantity of a stock symbol.
+
+    HUMAN-IN-THE-LOOP:
+    Before confirming the purchase, this tool  will interrupt and wait for a human decision ("yes" / anything else).
+    """
+
+    # this pauses the graph and returns control to the caller
+    decision = interrupt(f"Approve buying {quantity} shares of {symbol}? (yes/no)")
