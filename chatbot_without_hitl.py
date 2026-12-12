@@ -73,3 +73,5 @@ def purchase_stock(symbol:str, quantity:int) -> dict:
             "quantity":quantity,
         }
 
+tools = [get_stock_price,purchase_stock]
+llm_with_tools = llm.bind_tools(tools)
