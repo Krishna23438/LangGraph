@@ -67,8 +67,9 @@ def purchase_stock(symbol:str, quantity:int) -> dict:
         }
     else:
         return {
-            "status":"success",
-            "message":f"Purchase order placed for {quantity} shares of {symbol}",
+            "status":"cancelled",
+            "message":f"Purchase of {quantity} shares of {symbol} was declined by human.",
             "symbol":symbol,
             "quantity":quantity,
         }
+
