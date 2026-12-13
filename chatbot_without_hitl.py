@@ -8,7 +8,8 @@ from langgraph.types import interrupt , Command
 from dotenv import load_dotenv
 import requests
 from langchain_groq import ChatGroq
-from langgraph.prebuilt import ToolNode
+from langgraph.prebuilt import ToolNode,tools_condition
+
 load_dotenv()
 
 # 1. LLM
@@ -98,3 +99,8 @@ memory = MemorySaver()
 # 6. Graph
 
 graph = StateGraph(ChatState)
+graph.add_node("chat_node",chatnode)
+graph.add_node("tools",tool_node)
+
+graph.add_edge(START,"chat_node")
+graph.add_conditional_edges("chat_node",tools_condition)
