@@ -119,3 +119,6 @@ if __name__ == "__main__":
         if user_input.lower().strip() in {"exit","quit"}:
             print("Goodbye")
             break
+
+        # Build initial state for this turn
+        state = {"messages":[HumanMessage(content=user_input)]}
