@@ -113,3 +113,9 @@ chatbot = graph.compile(checkpointer=memory)
 if __name__ == "__main__":
     # Use a fixed thread_id so the conversation is persisted in memory
     thread_id = "demo-thread"
+
+    while True:
+        user_input = input("You: ")
+        if user_input.lower().strip() in {"exit","quit"}:
+            print("Goodbye")
+            break
