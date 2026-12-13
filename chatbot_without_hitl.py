@@ -107,3 +107,9 @@ graph.add_conditional_edges("chat_node",tools_condition)
 graph.add_edge("tools","chat_node")
 
 chatbot = graph.compile(checkpointer=memory)
+
+# 7. Simple usage example (CLI with HITL)
+
+if __name__ == "__main__":
+    # Use a fixed thread_id so the conversation is persisted in memory
+    thread_id = "demo-thread"
