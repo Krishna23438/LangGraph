@@ -135,9 +135,11 @@ if __name__ == "__main__":
 
         if interrupts:
             # Our interrupt payload is the string we passed to interrupt(...)
-            prompt_to_human = interrupt[0].value
-            print(f"HITL : {prompt_to_human}")
-            decision = input("Your decision: ").stript().lower()
+            prompt_to_human = interrupts[0].value
+            print(f"\nHITL : {prompt_to_human}")
+
+            # Get human approval
+            decision = input("Your decision (yes/no) : ").strip().lower()
 
             # Resume graph with the human decision ("yes/no/whatever")
             result = chatbot.invoke(
