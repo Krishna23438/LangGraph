@@ -126,7 +126,7 @@ if __name__ == "__main__":
         # Run the graph (may hit an interrupt)
         result = chatbot.invoke(
             state,
-            config={"congigurable": {"thread_id":thread_id}},
+            config={"configurable": {"thread_id":thread_id}},
 
         )
 
@@ -137,3 +137,16 @@ if __name__ == "__main__":
             # Our interrupt payload is the string we passed to interrupt(...)
             prompt_to_human = interrupt[0].value
             print(f"HITL : {prompt_to_human}")
+            decision = input("Your decision: ").stript().lower()
+
+            # Resume graph with the human decision ("yes/no/whatever")
+            result = chatbot.invoke(
+                Command(resume=decision),
+                config={"configurable":{"thread_id":thread_id}},
+
+            )
+
+        # Get the latest message from the assistant
+        messages = result["messages"]
+        last_msg = messages[-1]
+        print(f"Bot: {last_msg.content}\n")
