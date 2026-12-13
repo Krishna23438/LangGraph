@@ -8,7 +8,7 @@ from langgraph.types import interrupt , Command
 from dotenv import load_dotenv
 import requests
 from langchain_groq import ChatGroq
-
+from langgraph.prebuilt import ToolNode
 load_dotenv()
 
 # 1. LLM
@@ -75,3 +75,26 @@ def purchase_stock(symbol:str, quantity:int) -> dict:
 
 tools = [get_stock_price,purchase_stock]
 llm_with_tools = llm.bind_tools(tools)
+
+# 3. State
+
+class ChatState(TypedDict):
+    messages:Annotated[list[BaseMessage],add_messages]
+
+# 4. Nodes
+
+def chatnode(state:ChatState):
+    """LLM node that may answer or rquest a tool call."""
+    messages = state['messages']
+    response = llm_with_tools.invoke(messages)
+    return {"messages":[response]}
+
+tool_node = ToolNode(tools)
+
+# 5. Checkpointer (in-memory)
+
+memory = MemorySaver()
+
+# 6. Graph
+
+graph = StateGraph(ChatState)
