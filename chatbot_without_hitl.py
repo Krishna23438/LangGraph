@@ -122,3 +122,18 @@ if __name__ == "__main__":
 
         # Build initial state for this turn
         state = {"messages":[HumanMessage(content=user_input)]}
+
+        # Run the graph (may hit an interrupt)
+        result = chatbot.invoke(
+            state,
+            config={"congigurable": {"thread_id":thread_id}},
+
+        )
+
+        # Check for HITL interrupt from purchase_stock
+        interrupts = result.get("__interrupt__",[])
+
+        if interrupts:
+            # Our interrupt payload is the string we passed to interrupt(...)
+            prompt_to_human = interrupt[0].value
+            print(f"HITL : {prompt_to_human}")
