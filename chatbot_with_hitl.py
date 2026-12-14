@@ -23,28 +23,15 @@ llm = ChatGroq(
 @tool
 def get_stock_price(symbol: str) -> dict:
     """
-    Fetch intraday stock data for a given symbol.
-    Examples: AAPL, TSLA, IBM.
+    Fetch latest stock price for a given symbol (e.g. 'AAPL', 'TSLA') 
     using Alpha Vantage with API key in the URL.
     """
-
-    url = "https://www.alphavantage.co/query"
-
-    params = {
-        "function": "TIME_SERIES_INTRADAY",
-        "symbol": symbol.upper(),
-        "interval": "5min",
-        "apikey": "CUSRY2BWCITFJC7M"
-    }
-
-    try:
-        response = requests.get(url, params=params, timeout=15)
-        response.raise_for_status()
-
-        return response.json()
-
-    except requests.RequestException as e:
-        return {"error": str(e)}
+    url = (
+        "https://www.alphavantage.co/query"
+        f"?function=GLOBAL_QUOTE&symbol={symbol}&apikey=C9PE94QUEW9VWGFM"
+    )
+    r = requests.get(url)
+    return r.json()
 
 
 @tool
